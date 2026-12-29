@@ -11,3 +11,16 @@ function drawdown(levels) {
           underwater:path.slice(1).filter(x=>x<0).length}
 }
 if (typeof module !== 'undefined') module.exports = drawdown
+
+// Join by relative change, using the shared date once.
+function chainLevels(archive, recent){
+  return archive.concat(recent.slice(1).map(x=>archive.at(-1)*x/recent[0]))
+}
+function shift(date,n){
+  return new Date(Date.parse(date)+n*86400000).toISOString().slice(0,10)
+}
+function changeBetween(series, date, days){
+  const start=series[date],end=series[shift(date,days)]
+  return start>0&&end>0 ? end/start-1 : null
+}
+if(typeof module!=='undefined') Object.assign(module.exports,{chainLevels,shift,changeBetween})

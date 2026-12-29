@@ -39,3 +39,29 @@ td button{border:0;padding:5px 10px}
 #strip i{flex:1;border-radius:2px}
 #chart{margin-top:16px;touch-action:pan-y}
 #story{font-size:14px;margin:10px 0 0}
+#assets{scroll-margin:15px}
+#assets button,#period button{padding:8px 12px}
+#coverage,#markers{font:12px/1.7 ui-monospace,monospace;white-space:pre-wrap;color:#b5c1ce;margin:0 0 12px}
+#markers{color:#efc778;margin:5px 0}
+.stats b{font-size:clamp(23px,2.55vw,36px);overflow-wrap:anywhere}
+.stats{grid-template-columns:1fr 1fr 1fr 1.25fr}
+#mode button,#kind button{font-size:12px;padding:6px 10px}
+#rewards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+#rewards button{text-align:left;background:#10151c;padding:16px;color:var(--muted);font-weight:400}
+#rewards button:hover,#rewards button[aria-pressed=true]{border-color:#efc778;background:#28251f}
+#rewards small,#event>small{color:#efc778}
+#rewards b{display:block;color:var(--ink);font-size:17px;margin:14px 0 4px}
+#rewards span{display:flex;justify-content:space-between;border-top:1px solid var(--rule);padding-top:8px;margin-top:10px}
+em{font-style:normal;color:#75d6bf}
+.timeline{display:grid;grid-template-columns:30% 1fr;gap:24px;margin:22px 0}
+#rail{display:flex;flex-direction:column;gap:6px;max-height:336px;overflow:auto;padding-right:8px;scrollbar-color:#566278 transparent}
+#rail button{display:flex;gap:13px;text-align:left;align-items:center;padding:10px;font-size:14px}
+#rail button[aria-pressed=true]{background:#243b3c;color:#93f0d8;border-color:#54877c}
+#event{background:#10151c;border-radius:14px;padding:23px}
+h3{margin:5px 0;font-size:28px;letter-spacing:-1px}
+#event .row{margin-top:16px}
+.moves{display:flex;gap:30px;flex-wrap:wrap;margin:20px 0}
+.moves b{font-size:22px;display:block}
+.note,#cycleNote,section a{font-size:13px}
+@media(max-width:920px){#rewards{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.timeline{grid-template-columns:1fr;gap:12px}#rail{max-height:155px}#event{padding:16px}.moves{gap:14px}.moves b{font-size:17px}#rewards{gap:6px}#rewards button{padding:9px}#rewards b{font-size:13px}#rewards small{font-size:10px}#assets button,#period button{padding:7px 9px}nav{justify-content:start}.stats b{font-size:20px}}

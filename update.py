@@ -19,8 +19,13 @@ def day(timestamp):
     return datetime.fromtimestamp(int(timestamp), timezone.utc).date()
 
 
+BASE = date(2025,12,28)
+
+
 def build(end):
-    dates = [end - timedelta(days=i) for i in range(365, -1, -1)]
+    if end <= BASE:
+        raise ValueError("End must follow the archive boundary")
+    dates = [BASE + timedelta(days=i) for i in range((end-BASE).days+1)]
     output = {}
     for name in SERIES:
         observations = fetch(name, dates[0], end)
@@ -31,7 +36,15 @@ def build(end):
                 raise ValueError(f"Missing or invalid {name} observation for {d}")
             values.append(value)
         output[name] = transform(values)
-    return {"dates": list(map(str, dates)), "series": output}
+    tvl = {}
+    for chain in ["Global","Ethereum","Solana","Base","Arbitrum","Sui","Monad"]:
+        path = "" if chain == "Global" else "/" + chain
+        records = get("https://api.llama.fi/v2/historicalChainTvl" + path)
+        observations = {day(r["date"]):r["tvl"] for r in records if r["tvl"] and r["tvl"]>0}
+        tvl[chain] = {str(d):round(v) for d,v in observations.items() if d<=end}
+        if not tvl[chain]:
+            raise ValueError("Missing TVL for " + chain)
+    return {"dates": list(map(str, dates)), "series": output, "tvl": tvl}
 
 
 def main():
@@ -44,12 +57,12 @@ def main():
     data = build(end)
     dest = ROOT / "snapshot.json"
     temp = dest.with_suffix(".tmp")
-    temp.write_text(json.dumps(data, indent=1, allow_nan=False) + "\n")
+    temp.write_text(json.dumps(data, separators=(',',':'), allow_nan=False) + "\n")
     temp.replace(dest)
     print("Updated through", end)
 
 
-SERIES = ["BTC", "ETH", "SOL", "XRP"]
+SERIES = ["BTC", "ETH", "SOL", "XRP", "UNI", "ARB", "SUI", "MON"]
 
 
 def fetch(name, start, end):

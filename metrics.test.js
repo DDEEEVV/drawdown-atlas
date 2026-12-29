@@ -8,3 +8,13 @@ test('open episode and rising series',()=>{
   assert.equal(drawdown([10,8,9]).recovery,-1)
   assert.equal(drawdown([1,2,3]).underwater,0)
 })
+const {chainLevels,shift,changeBetween}=drawdown
+test('joins the shared close once without a change in scale',()=>{
+  assert.deepEqual(chainLevels([100,450],[100,110,90]),[100,450,495,405])
+})
+test('calendar windows require both endpoints',()=>{
+  assert.equal(shift('2024-02-28',2),'2024-03-01')
+  const series={'2024-02-28':10,'2024-03-01':15}
+  assert.equal(changeBetween(series,'2024-02-28',2),.5)
+  assert.equal(changeBetween(series,'2024-02-28',1),null)
+})
