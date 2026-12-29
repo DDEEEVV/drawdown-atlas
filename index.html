@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drawdown Atlas · Market risk</title><link rel="stylesheet" href="style.css">
+<main><header><strong><i>╲╱╲</i> Drawdown Atlas</strong><div>Coinbase Exchange &nbsp; / &nbsp; USD daily closes</div><a href="https://github.com/DDEEEVV/drawdown-atlas">Source ↗</a></header>
+<h1>Below the high.</h1><p>How far did each asset fall from its peak, and how long did recovery take?</p>
+<div class="controls"><nav id="assets" aria-label="Asset"></nav><nav id="period" aria-label="Lookback"></nav></div>
+<div id="stats" class="stats"></div>
+<section><div class="row"><h2 id="title">Loading daily closes…</h2><output id="readout"></output></div>
+<svg id="chart" tabindex="0" role="img" aria-label="Drawdown from the running high. Use arrow keys to inspect dates."></svg>
+<p id="story"></p></section>
+<section><div class="row"><h2>Risk comparison</h2><small id="dates"></small></div><div class="scroll"><table><thead><tr><th>Asset</th><th>Return</th><th>Worst drawdown</th><th>Below peak</th><th>Latest drawdown</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<details><summary>Method and limitations</summary><p>Each window starts with a baseline close. Drawdown is close divided by the highest close so far, minus one. Recovery means the first close back at or above the prior peak after the deepest trough. Below-peak days exclude the baseline. Intraday lows and highs before the window are excluded.</p></details>
+<footer><a href="https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles">Coinbase API documentation ↗</a><a href="snapshot.json" download>Download indexed data ↓</a></footer></main>
+<script src="metrics.js"></script><script src="app.js"></script></html>
