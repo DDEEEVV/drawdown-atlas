@@ -83,3 +83,12 @@ GitHub Actions runs the tests on code changes and schedules a daily refresh at 0
 ## Recovery explorer
 
 Select a peak date to isolate the path to recovery. Each episode begins at the last equal high before a decline. Its first subsequent close at or above that level ends the episode. An open episode is measured through the selected window’s final day. The gain required to recover equals the peak divided by the final close minus one. A 50% loss requires a 100% rebound. The CSV includes every episode for the selected market and period.
+
+### Reading on-chain evidence
+
+The timeline separates event dates from creation records. Select a milestone to inspect its identifiers. Every external source opens in another tab. Copy uses the full identifier even where a halving card shortens its display.
+
+- Bitcoin block identifiers and reward transactions come from the [mempool API](https://mempool.space/docs/api/rest) by height and transaction index zero.
+- Ethereum, Base, Arbitrum One and Monad blocks can be checked with eth_getBlockByNumber on their respective mainnets. Compare the hash field at the displayed height. For UNI and the original Uniswap factory, compare the deployment receipt's contractAddress. ARB uses a proxy created through another contract. Its deployment appears in [Sourcify](https://sourcify.dev/server/v2/contract/42161/0x912ce59144191c1204e64559fe8253a0e49e6548?fields=deployment).
+- Solana getGenesisHash identifies the cluster. getBlock at slot zero returns a distinct blockhash. Sui mainnet GraphQL exposes checkpoint zero and its transaction digest. XRPL ledger history begins at the earliest preserved ledger, 32,570.
+- A public address does not prove real-world ownership. Some explorers omit genesis records. A network opening, token launch and contract creation can occur on different days.

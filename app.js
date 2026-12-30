@@ -103,13 +103,33 @@ function plot(d){
   svg.onpointerleave=()=>show(growth?days:d.trough)
   svg.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))show(index+(e.key==='ArrowLeft'?-1:1))}
 }
+function recordLinks(records){
+  return records.map(([label,value,url])=>`
+    <div class="record">
+      <a href="${url}" target="_blank" rel="noopener noreferrer" title="${value}">
+        ${label} ↗<code>${value}</code>
+      </a>
+      <button type="button" data-copy="${value}" aria-label="Copy ${label}" aria-live="polite">Copy</button>
+    </div>`).join('')
+}
+document.addEventListener('click',async e=>{
+  const button=e.target.closest('[data-copy]')
+  if(!button)return
+  try{
+    await navigator.clipboard.writeText(button.dataset.copy)
+    button.textContent='Copied'
+    setTimeout(()=>button.textContent='Copy',1600)
+  }catch{
+    window.prompt('Copy this identifier',button.dataset.copy)
+  }
+})
 function renderCycles(){
   el('rewards').innerHTML=halvings.map((date,i)=>{
     const reward=50/2**i
-    return `<button data-date="${date}" aria-pressed="${cycle===date}"><small>H${i+1} · ${date}</small>
+    return `<div class="cycleCard"><button data-date="${date}" aria-pressed="${cycle===date}"><small>H${i+1} · ${date}</small>
     <b>${reward} → ${reward/2} BTC</b>Block ${((i+1)*210000).toLocaleString('en-US')}
     <span>90D <em>${pct(changeBetween(prices.BTC,date,90))}</em></span>
-    <span>365D <em>${pct(changeBetween(prices.BTC,date,365))}</em></span></button>`
+    <span>365D <em>${pct(changeBetween(prices.BTC,date,365))}</em></span></button><div class="blockLinks">${recordLinks(halvingRecords[i])}</div></div>`
   }).join('')
   el('rewards').onclick=e=>{
     const b=e.target.closest('button')
@@ -144,7 +164,9 @@ function timeline(){
   <div class="moves">${metric('BTC · 90D',move(prices.BTC))}${metric('Global TVL · 90D',move(data.tvl.Global))}
   ${ticker?metric(ticker+(late?' · first 90D':' · 90D'),late?pct(changeBetween(prices[ticker],first,90)):move(prices[ticker])):''}</div>
   <p>${late?'First '+ticker+' price window begins '+first+'. ':''}${tvl?.[last]?chain+' DeFi TVL on '+last+' · '+usd(tvl[last]):''}</p>
-  <div class="row">${ticker?'<button id="explore">Explore '+ticker+' history ↑</button>':''}<a href="${source}">Event source ↗</a></div>`
+  <div class="evidence"><small>On-chain records · opens in a new tab</small>
+  <p>${evidence[date].note}</p>${recordLinks(evidence[date].records)}</div>
+  <div class="row">${ticker?'<button id="explore">Explore '+ticker+' history ↑</button>':''}<a href="${source}" target="_blank" rel="noopener noreferrer">Event source ↗</a></div>`
   if(ticker)el('explore').onclick=()=>{windowSize='All';mode='Growth';inspectAsset(ticker);jump()}
 }
 Promise.all(['snapshot.json','archive.json'].map(url=>fetch(url).then(r=>r.json()))).then(([d,archive])=>{

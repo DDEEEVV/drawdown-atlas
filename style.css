@@ -70,3 +70,22 @@ h3{margin:5px 0;font-size:28px;letter-spacing:-1px}
 #episodeDetail:not(:empty){padding:18px;margin:10px 0 18px;background:var(--bg);border-radius:12px}
 #episodeDetail svg{margin-top:12px}
 #episodes button{color:#88e2cf}
+
+/* Public records and explorer links */
+#event,.cycleCard,.record a{min-width:0}
+.cycleCard>button{width:100%}
+.evidence{margin-top:18px;border-top:1px solid var(--rule);padding-top:18px}
+.evidence>small{color:#93f0d8;text-transform:uppercase;letter-spacing:.07em}
+.evidence p{margin:8px 0 14px;font-size:14px}
+.record{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding:10px 0}
+.record a{display:block;color:#93f0d8;font-size:13px;text-decoration:none}
+.record a:hover{text-decoration:underline}
+.record code{display:block;color:var(--muted);font:12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;margin-top:4px}
+.record button,#rewards .record button{padding:6px 8px;font-size:12px;color:var(--ink)}
+.blockLinks{padding:6px 4px}
+.blockLinks .record{border:0;padding:5px 0}
+.blockLinks code{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:620px){
+.blockLinks .record{display:block}
+.blockLinks .record button{margin-top:4px}
+}
