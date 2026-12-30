@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><title>Drawdown Atlas · Market risk</title><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,"><title>Drawdown Atlas · Market risk</title><link rel="stylesheet" href="style.css?v=4">
 <main><header><strong><i>╲╱╲</i> Drawdown Atlas</strong><div>Market history &nbsp; / &nbsp; 2009 onward</div><a href="https://github.com/DDEEEVV/drawdown-atlas">Source ↗</a></header>
 <h1>Below the high.</h1><p>Explore drawdowns, Bitcoin halvings and the networks that changed how crypto works.</p>
 <div class="controls"><nav id="assets" aria-label="Asset"></nav><nav id="period" aria-label="Lookback"></nav></div>
@@ -10,10 +10,15 @@
 <section id="cycles"><div class="row"><h2>Bitcoin halving cycles</h2><a href="https://bitcoin.org/en/halving">Issuance schedule ↗</a></div>
 <p>Every 210,000 blocks, the BTC subsidy per block halves. Select a cycle to inspect its first year.</p>
 <div id="rewards"></div><p id="cycleNote"></p></section>
+<section><div class="row"><h2>Recovery explorer</h2><nav id="order" aria-label="Rank drawdowns"></nav></div>
+<p id="outstanding"></p>
+<div class="scroll"><table><thead><tr><th>Peak</th><th>Decline</th><th>Low</th><th>Recovered</th><th>Elapsed</th></tr></thead><tbody id="episodes"></tbody></table></div>
+<div id="episodeDetail" aria-live="polite"></div>
+<div class="row"><p class="note">Select a peak to inspect the decline. Up to six episodes shown. Open periods end at the last selected close.</p><button id="episodeCSV">Export all episodes ↓</button></div></section>
 <section id="history"><div class="row"><h2>Launches &amp; innovations</h2><nav id="kind" aria-label="Event category"></nav></div>
 <div class="timeline"><div id="rail"></div><div id="event"></div></div>
 <p class="note">Changes use the event date and the close 90 days later. First 90D starts at the earliest available price. Global DeFi TVL measures USD value locked in tracked protocols. Prices, coverage and deposits all affect it. These comparisons cannot establish causation. A dash indicates missing data.</p></section>
 <section><div class="row"><h2>Risk comparison</h2><small id="dates"></small></div><div class="scroll"><table><thead><tr><th>Asset</th><th>Start date</th><th>Return</th><th>Worst drawdown</th><th>Below peak</th><th>Latest drawdown</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <details><summary>Method and limitations</summary><p>Each window starts with a baseline close. Drawdown is close divided by the highest close so far, minus one. Recovery means the first close back at or above the prior peak after the deepest trough. Below-peak days exclude the baseline. Intraday lows and highs before the window are excluded.</p><p>Full history starts at the first available daily price in this study. Start dates vary. Data from <a href="https://github.com/coinmetrics/data">Coin Metrics, Inc.</a> (BTC, ETH, XRP, UNI) is rebased under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. SOL starts with <a href="https://finance.yahoo.com/quote/SOL-USD/history/">Yahoo Finance</a> through June 2021. Coinbase supplies the other prices and all changes after December 28, 2025. Provider transitions may affect comparisons. Growth uses a logarithmic scale relative to the first close. <a href="https://defillama.com/data-definitions">DeFiLlama TVL definitions ↗</a></p></details>
 <footer><a href="https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles">Coinbase API documentation ↗</a><a href="snapshot.json" download>Recent data ↓</a><a href="archive.json" download>Historical data ↓</a></footer></main>
-<script src="metrics.js"></script><script src="events.js"></script><script src="app.js"></script></html>
+<script src="metrics.js?v=4"></script><script src="events.js"></script><script src="app.js?v=4"></script></html>

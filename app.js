@@ -54,6 +54,7 @@ function render(){
     `<tr><td><button aria-pressed="${a.name===asset}">${a.name}</button></td><td>${a.start}</td><td>${pct(a.change)}</td><td>${pct(a.deepest)}</td><td>${a.underwater} / ${a.dates.length-1} days</td><td>${pct(a.path.at(-1))}</td></tr>`).join('')
   el('rows').onclick=e=>{if(e.target.tagName==='BUTTON'){asset=e.target.textContent;render();jump()}}
   plot(d)
+  renderEpisodes(d)
   renderCycles()
 }
 function plot(d){
@@ -157,3 +158,45 @@ Promise.all(['snapshot.json','archive.json'].map(url=>fetch(url).then(r=>r.json(
   timeline()
   window.onresize=render
 }).catch(err=>{console.error(err);el('title').textContent='Snapshot unavailable. Serve the project over HTTP and retry.'})
+
+let order='Deepest'
+function renderEpisodes(d){
+  const list=episodes(d.levels)
+  const current=list.find(e=>!e.recovered)
+  el('outstanding').textContent=current?
+    `${asset} ended ${pct(-d.path.at(-1))} below its ${d.dates[current.peak]} high. Regaining it would require a ${pct(current.needed)} rise from the final close.`:
+    `${asset} finished at a window high.`
+  const sorted=order==='Deepest'?list.sort((a,b)=>a.depth-b.depth):
+    order==='Longest'?list.sort((a,b)=>b.elapsed-a.elapsed):list.reverse()
+  choose('order',['Deepest','Longest','Latest'],order,v=>{order=v;renderEpisodes(d)})
+  el('episodes').innerHTML=sorted.slice(0,6).map((e,i)=>
+    `<tr><td><button data-index="${i}">${d.dates[e.peak]} ↗</button></td>
+    <td><span class="depth" style="--loss:${-e.depth*100}%">${pct(e.depth)}</span></td>
+    <td>${d.dates[e.trough]}</td><td>${e.recovered?d.dates[e.end]:'Open'}</td>
+    <td>${e.elapsed}d</td></tr>`).join('')||'<tr><td colspan="5">No declines in this window.</td></tr>'
+  el('episodes').onclick=e=>{
+    const btn=e.target.closest('button')
+    if(!btn)return
+    const row=sorted[+btn.dataset.index]
+    const dates=d.dates.slice(row.peak,row.end+1)
+    const values=d.levels.slice(row.peak,row.end+1)
+    const max=values[0],w=800,h=96
+    const points=values.map((v,i)=>`${w*i/(values.length-1)},${8+h*(1-v/max)/-row.depth}`)
+    el('episodeDetail').innerHTML=`<b>${dates[0]} → ${dates.at(-1)}</b>
+      <p>${row.trough-row.peak} days to the low · ${row.recovered?(row.end-row.trough)+' days from low to recovery':'Still open at the end of this window'}</p>
+      <svg viewBox="0 0 800 112" role="img" aria-label="Selected decline relative to its opening peak">
+      <path d="M0 8H800" stroke="#738092" stroke-dasharray="4 4"/>
+      <polyline stroke="#ff856d" fill="none" stroke-width="2" points="${points.join(' ')}"/></svg>`
+  }
+  el('episodeDetail').replaceChildren()
+  el('episodeCSV').disabled=!list.length
+  el('episodeCSV').onclick=()=>{
+    const lines=['asset,peak,trough,through,status,depth_fraction,days,remaining_gain_fraction',
+      ...sorted.map(e=>[asset,d.dates[e.peak],d.dates[e.trough],d.dates[e.end],e.recovered?'recovered':'open',e.depth,e.elapsed,e.needed].join(','))]
+    const a=document.createElement('a')
+    a.download=asset+'-drawdowns-'+d.start+'-'+d.dates.at(-1)+'.csv'
+    a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}))
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+  }
+}

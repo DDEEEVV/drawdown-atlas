@@ -79,3 +79,7 @@ Omit `--end` for the latest completed UTC day. Historical API revisions may chan
 ## Operations
 
 GitHub Actions runs the tests on code changes and schedules a daily refresh at 07:42 UTC. The snapshot includes daily observations from the archive boundary through the most recent completed UTC day. The updater replaces the file only after validation. Failed refreshes leave the previous dashboard available with its displayed dates. The Pages workflow publishes only the static dashboard files and validated snapshot.
+
+## Recovery explorer
+
+Select a peak date to isolate the path to recovery. Each episode begins at the last equal high before a decline. Its first subsequent close at or above that level ends the episode. An open episode is measured through the selected window’s final day. The gain required to recover equals the peak divided by the final close minus one. A 50% loss requires a 100% rebound. The CSV includes every episode for the selected market and period.

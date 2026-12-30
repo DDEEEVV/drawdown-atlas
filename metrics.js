@@ -24,3 +24,23 @@ function changeBetween(series, date, days){
   return start>0&&end>0 ? end/start-1 : null
 }
 if(typeof module!=='undefined') Object.assign(module.exports,{chainLevels,shift,changeBetween})
+
+// Each episode ends on the first close that regains the prior peak.
+function episodes(levels){
+  const results=[]
+  let peak=0, trough=0
+  function record(end,recovered){
+    if(peak===trough)return
+    results.push({peak,trough,end,recovered,depth:levels[trough]/levels[peak]-1,
+      elapsed:end-peak,needed:recovered?0:levels[peak]/levels[end]-1})
+  }
+  for(let i=1;i<levels.length;i++){
+    if(levels[i]>=levels[peak]){
+      record(i,true)
+      peak=trough=i
+    }else if(levels[i]<levels[trough])trough=i
+  }
+  record(levels.length-1,false)
+  return results
+}
+if(typeof module!=='undefined')module.exports.episodes=episodes

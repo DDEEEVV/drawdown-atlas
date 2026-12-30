@@ -65,3 +65,8 @@ h3{margin:5px 0;font-size:28px;letter-spacing:-1px}
 .note,#cycleNote,section a{font-size:13px}
 @media(max-width:920px){#rewards{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.timeline{grid-template-columns:1fr;gap:12px}#rail{max-height:155px}#event{padding:16px}.moves{gap:14px}.moves b{font-size:17px}#rewards{gap:6px}#rewards button{padding:9px}#rewards b{font-size:13px}#rewards small{font-size:10px}#assets button,#period button{padding:7px 9px}nav{justify-content:start}.stats b{font-size:20px}}
+#outstanding{color:#8ce1ca;margin:15px 0}
+.depth{display:inline-block;width:96px;padding:4px 7px;border-radius:5px;background:linear-gradient(to left,#a847394d var(--loss),transparent var(--loss));color:#ffab99}
+#episodeDetail:not(:empty){padding:18px;margin:10px 0 18px;background:var(--bg);border-radius:12px}
+#episodeDetail svg{margin-top:12px}
+#episodes button{color:#88e2cf}

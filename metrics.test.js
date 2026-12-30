@@ -18,3 +18,12 @@ test('calendar windows require both endpoints',()=>{
   assert.equal(changeBetween(series,'2024-02-28',2),.5)
   assert.equal(changeBetween(series,'2024-02-28',1),null)
 })
+const {episodes}=drawdown
+test('separate rebounds from outstanding losses and use the last equal peak',()=>{
+  const [a,b]=episodes([100,100,50,100,120,60,80])
+  assert.deepEqual([a.peak,a.trough,a.end,a.recovered,a.elapsed],[1,2,3,true,2])
+  assert.equal(b.recovered,false)
+  assert.equal(b.needed,.5)
+  assert.equal(b.depth,-.5)
+  assert.deepEqual(episodes([1,1,2]),[])
+})
